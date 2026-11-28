@@ -33,5 +33,6 @@
     <modules>
         <module>spring-boot-autoconfiguration</module>
         <module>spring-boot-conditionals</module>
+        <module>spring-boot-path-variable</module>
     </modules>
 </project>
