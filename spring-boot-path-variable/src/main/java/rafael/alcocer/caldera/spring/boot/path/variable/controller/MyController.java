@@ -127,14 +127,19 @@ public class MyController {
     // - Note: Do not use @PathVariable("params") List<String> params, as Spring will look for the specific path variable named "params" and will not populate the list with other path variables.
     @GetMapping("/list/strings/{params}")
     public List<String> getListOfStrings(@PathVariable List<String> params) {
-        // If URL is: /list/prod,dev,qa
+        // If URL is: /list/strings/prod,dev,qa
         // params will have: ["prod", "dev", "qa"]
         return params;
     }
 
+    // Example 11
+    // - If your path contains a list of integers, you can intercept them into a List<Integer> without defining explicit parameters:
+    // - This is useful when you have a variable number of path segments that you want to capture as a list.
+    // - The values will be split by commas and stored in the list in the order they appear in the URL.
+    // - Note: Do not use @PathVariable("params") List<Integer> params, as Spring will look for the specific path variable named "params" and will not populate the list with other path variables.
     @GetMapping("/list/integers/{params}")
     public List<Integer> getListOfIntegers(@PathVariable List<Integer> params) {
-        // If URL is: /list/1,2,3
+        // If URL is: /list/integers/1,2,3
         // params will have: [1, 2, 3]
         return params;
     }
