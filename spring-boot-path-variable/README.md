@@ -317,10 +317,10 @@ http://localhost:8080/metadata/category/type/format
 
 ### Example 09
 
-- The tramp of the name:
+- Naming Pitfall:
   - If you make the mistake of naming it `@PathVariable("category") Map<String, String> pathVars`, 
     Spring will strictly look for the text segment of `{category}` and try to force that word into a Map.
-  - Since it cannot cast a simple String to a dictionary, the DispatcherServlet customs collapse, throwing exactly the `MethodArgumentTypeMismatchException` (HTTP Status 500 Internal Server Error).
+  - Since it cannot cast a simple String to a dictionary, the DispatcherServlet customs collapse, throwing exactly the `MethodArgumentConversionNotSupportedException` (HTTP Status 500 Internal Server Error).
 
 ```java
 @GetMapping("/category/{category}/{type}/{format}")
