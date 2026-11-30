@@ -202,7 +202,7 @@ public Map<String, String> getAllParams(@RequestParam Map<String, String> allPar
 - Naming Pitfall:
   - If you make the mistake of naming it `@RequestParam("categories") Map<String, String> requestParams`, 
     Spring will strictly look for the text segment of `{categories}` and try to force that word into a Map.
-  - Since it cannot cast a simple String to a dictionary, the DispatcherServlet customs collapse, throwing exactly the `MissingServletRequestParameterException` (HTTP Status 500 Internal Server Error).
+  - Since it cannot cast a simple String to a dictionary, the DispatcherServlet customs collapse, throwing exactly the `MissingServletRequestParameterException` (There was an unexpected error (type=Bad Request, status=400)).
 
 ```java
 // Example 08
