@@ -3,20 +3,23 @@ Exercises for Spring Certified Professional 2024 [v2]
 
 ## ✅ @PathVariable ✅
 
-Is used to extract dynamic values directly from the URL path and bind them to a controller method parameter (e.g., /api/users/5).
+✅ Is used to extract dynamic values directly from the URL path and bind them to a controller method parameter (e.g., `/api/users/6`).
 
-Path variables are mandatory by default, `@PathVariable(required=true)`.
+✅ It is primarily used to identify a specific resource.
+
+✅ Path variables are mandatory by default, `@PathVariable(required=true)`.
 
 ### Example 01
 
-- If the value of the placeholder `{name}` matches the name of the method parameter `name`, 
-  then we can omit the value in the `@PathVariable` annotation.
-- Drop annotation value if it matches method parameter name
+- If the value of the placeholder (`{name}`) matches the name of the method parameter (`name`), then we can omit the value in the `@PathVariable` annotation.
+- Drop annotation value if it matches method parameter name.
+- Request: `GET /hello/World HTTP/1.1`
 
 ```java
+// URI: /hello/World
 @GetMapping("/hello/{name}")
 public String hello(@PathVariable String name) {
-    return "Hello " + name + "!";
+    return "Hello " + name + "!"; // Returns "Hello World!"
 }
 ```
 
@@ -47,11 +50,13 @@ There was an unexpected error (type=Not Found, status=404).
 
 ### Example 03
 
-- If the value of the placeholder `{whoever}` does NOT match the name of the method parameter `name`, 
-  then we cannot omit the value in the `@PathVariable` annotation and we must specify the same placeholder name: `@PathVariable("whoever")`.
+- If the value of the placeholder `{whoever}` does NOT match the name of the method parameter `name`, then we cannot omit the value in the `@PathVariable` annotation and we must specify the same placeholder name: 
+  - URI: `/hi/{whoever}`
+  - `@PathVariable("whoever")`
 - If the method parameter names do not match the placeholder names in the URL pattern, you must explicitly state the variable name inside the annotation.
 
 ```java
+// URI: /hi/everyone
 @GetMapping("/hi/{whoever}")
 public String hi(@PathVariable("whoever") String name) {
     return "hi " + name + "!";
@@ -68,9 +73,13 @@ public String hi(@PathVariable("whoever") String name) {
 
 ### Example 04
 
-- `@PathVariable(required=false)`
+- By default, `@PathVariable` variables are mandatory (`required=true`).
+- If the value is missing from the URL, Spring throws a 404 Not found error.
+- Turn this off for optional fields `@PathVariable(required=false)`:
 
 ```java
+// URI: /required
+// URI: /required/true
 @GetMapping("/required/{b}")
 public String hi(@PathVariable(required = false) boolean b) {
     return "required: " + b;
@@ -78,10 +87,6 @@ public String hi(@PathVariable(required = false) boolean b) {
 ```
 
 - Request to `/required` instead of `/required/boolean`, Spring throws a 404 Not Found error.
-
-```log
-There was an unexpected error (type=Not Found, status=404).
-```
 
 #### Browser Output
 
@@ -91,13 +96,11 @@ There was an unexpected error (type=Not Found, status=404).
     <img src="images/example-04-not-found-404.png" alt="Example 04 Output" width="500">
 </p>
 
-- Request to `/required/string` instead of `/required/boolean`, Spring throws a 400 Bad Request error.
-
 ```log
-    There was an unexpected error (type=Bad Request, status=400).
-    
-    2026-11-28 01:41:08.536  WARN 63021 --- [nio-8080-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'boolean'; nested exception is java.lang.IllegalArgumentException: Invalid boolean value [string]]
+There was an unexpected error (type=Not Found, status=404).
 ```
+
+- Request to `/required/string` instead of `/required/boolean`, Spring throws a 400 Bad Request error.
 
 #### Browser Output
 
@@ -106,6 +109,12 @@ There was an unexpected error (type=Not Found, status=404).
 <p>
     <img src="images/example-04-bad-request-400.png" alt="Example 04 Output" width="500">
 </p>
+
+```log
+    There was an unexpected error (type=Bad Request, status=400).
+    
+    2026-11-28 01:41:08.536  WARN 63021 --- [nio-8080-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'boolean'; nested exception is java.lang.IllegalArgumentException: Invalid boolean value [string]]
+```
 
 - Request to `/required/false`, Spring returns a 200 OK response.
 
@@ -339,7 +348,7 @@ http://localhost:8080/metadata/category/type/format
 ```java
 @GetMapping("/list/strings/{params}")
 public List<String> getListOfStrings(@PathVariable List<String> params) {
-    // If URL is: /list/prod,dev,qa
+    // If URI is: /list/prod,dev,qa
     // params will have: ["prod", "dev", "qa"]
     return params;
 }
@@ -368,7 +377,7 @@ http://localhost:8080/list/strings/1,2,3
 ```java
 @GetMapping("/list/integers/{params}")
 public List<Integer> getListOfIntegers(@PathVariable List<Integer> params) {
-    // If URL is: /list/1,2,3
+    // If URI is: /list/1,2,3
     // params will have: [1, 2, 3]
     return params;
 }

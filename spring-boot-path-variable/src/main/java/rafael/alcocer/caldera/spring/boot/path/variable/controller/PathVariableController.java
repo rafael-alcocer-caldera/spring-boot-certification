@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @RestController
-public class MyController {
+public class PathVariableController {
 
     // Example 01
     // If the value of the placeholder {name} matches the name of the method parameter name,
