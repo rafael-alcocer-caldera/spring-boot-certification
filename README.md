@@ -12,3 +12,7 @@ Exercises for Spring Certified Professional 2024 [v2]
 ## ✅ @PathVariable ✅
 
 * [Spring Path Variable](./spring-boot-path-variable/README.md)
+
+## ✅ @RequestParam ✅
+
+* [Spring Request Param](./spring-boot-request-param/README.md)
